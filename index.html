@@ -268,16 +268,6 @@
       object-fit: cover;
     }
 
-    .video-caption {
-      margin-top: 1.15rem;
-      padding: 1rem 1.25rem;
-      background-color: var(--blanco-suave);
-      border-left: 4px solid var(--verde-oscuro);
-      border-radius: 0 8px 8px 0;
-      font-size: 0.95rem;
-      color: var(--texto-secundario);
-    }
-
     /* GALERÍA DE RENDERS Y CAPTURAS */
     .gallery-grid {
       display: grid;
@@ -534,10 +524,9 @@
       <nav>
         <ul>
           <li><a href="#objetivo">Objetivo y Relevancia</a></li>
-	  <li><a href="#poster">Póster</a></li>
+          <li><a href="#poster">Póster</a></li>
           <li><a href="#videos">Videos</a></li>
           <li><a href="#resultados">Resultados y Renders</a></li>
-          
           <li><a href="#creditos">Equipo</a></li>
         </ul>
       </nav>
@@ -584,7 +573,7 @@
     </div>
   </section>
 
-<!-- 4. PÓSTER DE DIFUSIÓN -->
+  <!-- 4. PÓSTER DE DIFUSIÓN -->
   <section id="poster">
     <div class="section-title">
       <h2>Póster promocional</h2>
@@ -607,7 +596,7 @@
     </div>
   </section>
 
-<!-- 5. MATERIAL AUDIOVISUAL (VIDEO EXPLICATIVO) -->
+  <!-- 5. MATERIAL AUDIOVISUAL (RECORRIDO ORIGINAL) -->
   <section id="videos">
     <div class="section-title">
       <h2>Material Audiovisual del Proyecto</h2>
@@ -619,7 +608,7 @@
         <h3>Recorrido original</h3>
       </div>
       <div class="video-wrapper">
-        <video controls poster="miniatura.png">
+        <video controls preload="metadata" poster="Miniatura.png">
           <source src="C1793.mp4" type="video/mp4" />
           Tu navegador no soporta la reproducción de video HTML5.
         </video>
@@ -628,26 +617,20 @@
   </section>
 
   <!-- 5.5 MATERIAL AUDIOVISUAL (VIDEO EXPLICATIVO) -->
-  <section id="videos">
+  <section>
     <div class="video-box">
       <div class="video-header">
         <h3>Recorrido y Recreación en TwinMotion</h3>
         <span class="tag-video">Video Explicativo</span>
       </div>
       <div class="video-wrapper">
-        <video controls poster="minvidexp.png">
+        <video controls preload="metadata" poster="minvidexp.png">
           <source src="1203.mp4" type="video/mp4" />
           Tu navegador no soporta la reproducción de video HTML5.
         </video>
       </div>
-    
-       
-      </p>
     </div>
   </section>
-
-
-
 
   <!-- 6. RESULTADOS Y GALERÍA DE RENDERS / CAPTURAS -->
   <section id="resultados">
@@ -668,20 +651,17 @@
         <img src="Image2.png" alt="IMG2" />
         <div class="media-info">
           <h4>Alrededores</h4>
-        
         </div>
       </div>
 
       <div class="media-item">
-        <img src="Image3.png" />
+        <img src="Image3.png" alt="IMG3" />
         <div class="media-info">
           <h4>Iluminación Nocturna</h4>
-         
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- 7. CRÉDITOS ACADÉMICOS -->
   <footer id="creditos">
