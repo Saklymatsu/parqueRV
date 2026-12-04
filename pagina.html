@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remodelación del Parque | Difusión de Proyecto</title>
+  <style>
+    :root {
+      /* Paleta basada en variaciones de blanco, #cad2c5 y #354f52 */
+      --verde-oscuro: #354f52;
+      --verde-salvia: #cad2c5;
+      --blanco-puro: #ffffff;
+      --blanco-fondo: #f7f9f8;
+      --blanco-suave: #eef2ef;
+      --texto-principal: #354f52;
+      --texto-secundario: rgba(53, 79, 82, 0.82);
+      --borde-suave: rgba(53, 79, 82, 0.14);
+      --radio: 12px;
+      --sombra: 0 8px 24px rgba(53, 79, 82, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--blanco-fondo);
+      color: var(--texto-principal);
+      line-height: 1.6;
+    }
+
+    /* NAVEGACIÓN */
+    header {
+      background: var(--blanco-puro);
+      border-bottom: 2px solid var(--verde-salvia);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--verde-oscuro);
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--texto-secundario);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      background-color: var(--verde-salvia);
+      color: var(--verde-oscuro);
+    }
+
+    /* HERO / PORTADA */
+    .hero {
+      background-color: var(--verde-oscuro);
+      color: var(--blanco-puro);
+      padding: 5.5rem 1.5rem;
+      text-align: center;
+      border-bottom: 6px solid var(--verde-salvia);
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(202, 210, 197, 0.18);
+      color: var(--verde-salvia);
+      border: 1px solid rgba(202, 210, 197, 0.4);
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+      color: var(--blanco-puro);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--verde-salvia);
+      margin-bottom: 2.25rem;
+    }
+
+    /* BOTONES */
+    .btn {
+      display: inline-block;
+      background-color: var(--verde-salvia);
+      color: var(--verde-oscuro);
+      font-weight: 700;
+      padding: 0.85rem 1.85rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform 0.2s, background-color 0.2s, color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: var(--blanco-puro);
+      color: var(--verde-oscuro);
+      transform: translateY(-2px);
+    }
+
+    .btn-oscuro {
+      background-color: var(--verde-oscuro);
+      color: var(--blanco-puro);
+    }
+
+    .btn-oscuro:hover {
+      background-color: var(--verde-salvia);
+      color: var(--verde-oscuro);
+    }
+
+    /* CONTENEDORES GENERALES */
+    section {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      color: var(--verde-oscuro);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--texto-secundario);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* OBJETIVO Y RELEVANCIA */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--blanco-puro);
+      padding: 2.25rem;
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      border: 1px solid var(--borde-suave);
+      border-top: 5px solid var(--verde-oscuro);
+    }
+
+    .card.acento-salvia {
+      border-top-color: var(--verde-salvia);
+    }
+
+    .card h3 {
+      margin-bottom: 0.75rem;
+      font-size: 1.35rem;
+      color: var(--verde-oscuro);
+    }
+
+    .card p, .card li {
+      color: var(--texto-secundario);
+    }
+
+    .card ul {
+      margin-top: 0.85rem;
+      padding-left: 1.25rem;
+    }
+
+    .card li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* SECCIÓN DE VIDEOS */
+    .video-box {
+      background: var(--blanco-puro);
+      border-radius: var(--radio);
+      padding: 2rem;
+      box-shadow: var(--sombra);
+      border: 1px solid var(--borde-suave);
+      margin-bottom: 2.5rem;
+    }
+
+    .video-header {
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .video-header h3 {
+      font-size: 1.35rem;
+      color: var(--verde-oscuro);
+    }
+
+    .tag-video {
+      background-color: var(--verde-salvia);
+      color: var(--verde-oscuro);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--verde-oscuro);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid var(--verde-salvia);
+    }
+
+    .video-wrapper video,
+    .video-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      object-fit: cover;
+    }
+
+    .video-caption {
+      margin-top: 1.15rem;
+      padding: 1rem 1.25rem;
+      background-color: var(--blanco-suave);
+      border-left: 4px solid var(--verde-oscuro);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+      color: var(--texto-secundario);
+    }
+
+    /* GALERÍA DE RENDERS Y CAPTURAS */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .media-item {
+      background: var(--blanco-puro);
+      border-radius: var(--radio);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      border: 1px solid var(--borde-suave);
+      transition: transform 0.2s;
+    }
+
+    .media-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .media-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background-color: var(--blanco-suave);
+      border-bottom: 3px solid var(--verde-salvia);
+      cursor: zoom-in;
+    }
+
+    .media-info {
+      padding: 1.25rem;
+    }
+
+    .media-info h4 {
+      margin-bottom: 0.4rem;
+      color: var(--verde-oscuro);
+      font-size: 1.1rem;
+    }
+
+    .media-info p {
+      font-size: 0.92rem;
+      color: var(--texto-secundario);
+    }
+
+    /* PÓSTER DEL PROYECTO (AMPLIADO) */
+    .poster-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      background: var(--blanco-puro);
+      padding: 2.5rem;
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      border: 1px solid var(--borde-suave);
+    }
+
+    .poster-preview {
+      width: 100%;
+      max-width: 950px;
+      background-color: var(--blanco-suave);
+      padding: 1.25rem;
+      border-radius: 10px;
+      border: 2px solid var(--verde-salvia);
+    }
+
+    .poster-preview img {
+      width: 100%;
+      height: auto;
+      max-height: 1100px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+      margin: 0 auto;
+      cursor: zoom-in;
+    }
+
+    .poster-text {
+      max-width: 760px;
+      text-align: center;
+    }
+
+    .poster-text h3 {
+      color: var(--verde-oscuro);
+      font-size: 1.55rem;
+    }
+
+    .poster-text p {
+      color: var(--texto-secundario);
+      margin: 0.85rem 0 1.75rem;
+    }
+
+    /* CRÉDITOS ACADÉMICOS / FOOTER */
+    footer {
+      background: var(--verde-oscuro);
+      color: var(--blanco-puro);
+      padding: 4rem 1.5rem 2rem;
+      margin-top: 2rem;
+      border-top: 6px solid var(--verde-salvia);
+    }
+
+    .footer-grid {
+      max-width: 1150px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2.25rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(202, 210, 197, 0.25);
+    }
+
+    footer h3 {
+      color: var(--verde-salvia);
+      margin-bottom: 0.85rem;
+      font-size: 1.15rem;
+    }
+
+    footer p, footer li {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95rem;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer li {
+      margin-bottom: 0.45rem;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--verde-salvia);
+    }
+
+    /* VISOR LIGHTBOX EN PANTALLA COMPLETA */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(35, 53, 55, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .lightbox-modal.activo {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-contenido {
+      position: relative;
+      max-width: 92vw;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 3px solid var(--verde-salvia);
+      background-color: var(--blanco-puro);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-caption {
+      margin-top: 1rem;
+      color: var(--blanco-puro);
+      background-color: var(--verde-oscuro);
+      border: 1px solid var(--verde-salvia);
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      text-align: center;
+      max-width: 85vw;
+    }
+
+    .lightbox-cerrar {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.5rem;
+      background-color: var(--verde-salvia);
+      color: var(--verde-oscuro);
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .lightbox-cerrar:hover {
+      background-color: var(--blanco-puro);
+      transform: scale(1.08);
+    }
+
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(202, 210, 197, 0.9);
+      color: var(--verde-oscuro);
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s;
+    }
+
+    .lightbox-nav:hover {
+      background-color: var(--blanco-puro);
+    }
+
+    .lightbox-prev {
+      left: 1.25rem;
+    }
+
+    .lightbox-next {
+      right: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. BARRA DE NAVEGACIÓN -->
+  <header>
+    <div class="nav-container">
+      <a href="#inicio" class="logo">IDM</a>
+      <nav>
+        <ul>
+          <li><a href="#objetivo">Objetivo y Relevancia</a></li>
+	  <li><a href="#poster">Póster</a></li>
+          <li><a href="#videos">Videos</a></li>
+          <li><a href="#resultados">Resultados y Renders</a></li>
+          
+          <li><a href="#creditos">Equipo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. PORTADA / HERO -->
+  <div class="hero" id="inicio">
+    <div class="hero-content">
+      <span class="badge">Proyecto de Realidad Virtual</span>
+      <h1>Recreación del Parque Comunitario</h1>
+      <p>
+        Una propuesta visual y arquitectónica enfocada en recrear el área verde, mejorar la accesibilidad universal y fomentar la convivencia segura en el espacio público.
+      </p>
+    </div>
+  </div>
+
+  <!-- 3. OBJETIVO Y RELEVANCIA -->
+  <section id="objetivo">
+    <div class="section-title">
+      <h2>Objetivo y Relevancia del Proyecto</h2>
+      <p>Conoce el propósito principal de la intervención y el impacto social y ambiental que aporta a la comunidad.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Objetivo General</h3>
+        <p>
+          Elegimos este proyecto porque nos parece un espacio visualmente interesante, especialmente por la combinación de arquitectura tradicional, vegetación y colores. Además, los parques como este tienen un valor importante para la comunidad, ya que funcionan como lugares de convivencia, descanso y reunión. Su historia está relacionada con la evolución de los espacios públicos y con la identidad de las poblaciones que los utilizan.
+        </p>
+      </div>
+
+      <div class="card acento-salvia">
+        <h3>Relevancia Social y Ambiental</h3>
+        <p>
+          Los parques urbanos son esenciales para la salud física, el bienestar mental y la cohesión vecinal. Actualmente, el deterioro de las instalaciones puede llegar a limitar su uso.
+        </p>
+        <ul>
+          <li><strong>Seguridad:</strong> Iluminación estratégica y visibilidad abierta.</li>
+          <li><strong>Sostenibilidad:</strong> Reforestación con especies nativas de bajo consumo hídrico.</li>
+          <li><strong>Identidad:</strong> Recuperación del sentido de pertenencia comunitaria.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+<!-- 4. PÓSTER DE DIFUSIÓN -->
+  <section id="poster">
+    <div class="section-title">
+      <h2>Póster promocional</h2>
+      <p>Síntesis visual de la metodología, propuesta espacial y beneficios del proyecto.</p>
+    </div>
+
+    <div class="poster-container">
+      <div class="poster-preview">
+        <a href="C:\Users\mapac\OneDrive\Documentos\paginaparque/poster.jpg" target="_blank" title="Haz clic para ver en tamaño completo">
+          <img src="C:\Users\mapac\OneDrive\Documentos\paginaparque/poster.jpg" alt="Póster informativo de la recreación del parque." />
+        </a>
+      </div>
+      <div class="poster-text">
+        <h3>Resumen del proyecto</h3>
+        <p>
+          La idea es construir un espacio virtual en el que se pueda recorrer el parque y observar sus detalles desde diferentes perspectivas, buscando que la experiencia se sienta lo más cercana posible al lugar real.
+        </p>
+        <a href="C:\Users\mapac\OneDrive\Documentos\paginaparque/posterpro.pdf" target="_blank" class="btn btn-oscuro">Ver / Descargar Póster (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+<!-- 5. MATERIAL AUDIOVISUAL (VIDEO EXPLICATIVO) -->
+  <section id="videos">
+    <div class="section-title">
+      <h2>Material Audiovisual del Proyecto</h2>
+      <p>Recorrido del parque original.</p>
+    </div>
+
+    <div class="video-box">
+      <div class="video-header">
+        <h3>Recorrido original</h3>
+      </div>
+      <div class="video-wrapper">
+        <video controls poster="C:\Users\mapac\OneDrive\Documentos\paginaparque/miniatura.png">
+          <source src="C:\Users\mapac\OneDrive\Documentos\paginaparque/C1793.mp4" type="video/mp4" />
+          Tu navegador no soporta la reproducción de video HTML5.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5.5 MATERIAL AUDIOVISUAL (VIDEO EXPLICATIVO) -->
+  <section id="videos">
+    <div class="video-box">
+      <div class="video-header">
+        <h3>Recorrido y Recreación en TwinMotion</h3>
+        <span class="tag-video">Video Explicativo</span>
+      </div>
+      <div class="video-wrapper">
+        <video controls poster="C:\Users\mapac\OneDrive\Documentos\paginaparque/minvidexp.png">
+          <source src="C:\Users\mapac\OneDrive\Documentos\paginaparque/1203.mp4" type="video/mp4" />
+          Tu navegador no soporta la reproducción de video HTML5.
+        </video>
+      </div>
+    
+       
+      </p>
+    </div>
+  </section>
+
+
+
+
+  <!-- 6. RESULTADOS Y GALERÍA DE RENDERS / CAPTURAS -->
+  <section id="resultados">
+    <div class="section-title">
+      <h2>Resultados y Visualización Arquitectónica</h2>
+      <p>Indicadores proyectados de mejora y capturas del modelo 3D realizado para el proyecto.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="media-item">
+        <img src="C:\Users\mapac\OneDrive\Documentos\paginaparque/Image1.png" alt="IMG1" />
+        <div class="media-info">
+          <h4>Vista General</h4>
+        </div>
+      </div>
+
+      <div class="media-item">
+        <img src="C:\Users\mapac\OneDrive\Documentos\paginaparque/Image2.png" alt="IMG2" />
+        <div class="media-info">
+          <h4>Alrededores</h4>
+        
+        </div>
+      </div>
+
+      <div class="media-item">
+        <img src="C:\Users\mapac\OneDrive\Documentos\paginaparque/Image3.png" />
+        <div class="media-info">
+          <h4>Iluminación Nocturna</h4>
+         
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 7. CRÉDITOS ACADÉMICOS -->
+  <footer id="creditos">
+    <div class="footer-grid">
+      <div>
+        <h3>Proyecto</h3>
+        <p>Remodelación Integral del Parque Comunitario — Propuesta Visual y Audiovisual.</p>
+      </div>
+
+      <div>
+        <h3>Integrantes del Equipo</h3>
+        <ul>
+          <li>Alondra del Jesus Cabrera Rebolledo - 231493</li>
+          <li>Brian de la Cruz García López - 200111</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Datos Académicos</h3>
+        <ul>
+          <li><strong>Asignatura:</strong> Realidad Virtual</li>
+          <li><strong>Docente:</strong> Cesar Octavio Guerra Guerrero</li>
+          <li><strong>Periodo:</strong> 2026</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="copyright">
+      Sitio web desarrollado con fines académicos y de difusión de proyecto.
+    </div>
+  </footer>
+
+  <!-- MODAL LIGHTBOX -->
+  <div id="lightboxModal" class="lightbox-modal" aria-hidden="true" role="dialog">
+    <button type="button" class="lightbox-cerrar" id="lightboxCerrar" aria-label="Cerrar visor">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Imagen anterior">&#8249;</button>
+    
+    <div class="lightbox-contenido">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Siguiente imagen">&#8250;</button>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const modal = document.getElementById('lightboxModal');
+      const modalImg = document.getElementById('lightboxImg');
+      const modalCaption = document.getElementById('lightboxCaption');
+      const btnCerrar = document.getElementById('lightboxCerrar');
+      const btnPrev = document.getElementById('lightboxPrev');
+      const btnNext = document.getElementById('lightboxNext');
+
+      const imagenes = Array.from(document.querySelectorAll('.media-item img, .poster-preview img'));
+      let indiceActual = 0;
+
+      function mostrarImagen(indice) {
+        if (indice < 0) indice = imagenes.length - 1;
+        if (indice >= imagenes.length) indice = 0;
+        indiceActual = indice;
+
+        const imgSeleccionada = imagenes[indiceActual];
+        const tarjeta = imgSeleccionada.closest('.media-item');
+        const titulo = tarjeta ? tarjeta.querySelector('h4')?.textContent : '';
+
+        modalImg.src = imgSeleccionada.src;
+        modalImg.alt = imgSeleccionada.alt;
+        modalCaption.textContent = titulo || imgSeleccionada.alt || 'Vista ampliada';
+
+        modal.classList.add('activo');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function cerrarModal() {
+        modal.classList.remove('activo');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      imagenes.forEach((img, idx) => {
+        img.addEventListener('click', (e) => {
+          e.preventDefault();
+          mostrarImagen(idx);
+        });
+      });
+
+      btnCerrar.addEventListener('click', cerrarModal);
+      btnPrev.addEventListener('click', () => mostrarImagen(indiceActual - 1));
+      btnNext.addEventListener('click', () => mostrarImagen(indiceActual + 1));
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) cerrarModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('activo')) return;
+        if (e.key === 'Escape') cerrarModal();
+        if (e.key === 'ArrowLeft') mostrarImagen(indiceActual - 1);
+        if (e.key === 'ArrowRight') mostrarImagen(indiceActual + 1);
+      });
+    });
+  </script>
+
+</body>
+</html>
